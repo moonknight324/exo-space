@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { chatRatelimit } from '../config/redis.js';
 import { Launch } from '../models/Launch.js';
+import { User } from '../models/User.js';
 import { sanitizeUserText } from '../utils/sanitize.js';
 
 const OBJECT_ID_REGEX = /^[0-9a-fA-F]{24}$/;
@@ -45,7 +46,15 @@ export function registerWatchPartyHandlers(io, socket) {
       }
 
       const room = launchRoom(launchId);
+      const alreadyInRoom = socket.rooms.has(room);
       await socket.join(room);
+
+      if (!alreadyInRoom) {
+        await User.updateOne(
+          { _id: socket.user.id },
+          { $inc: { 'passport.watchPartiesJoined': 1 } }
+        );
+      }
 
       const watcherCount = getRoomSize(io, room);
       io.to(room).emit('watch_party_watchers', { launchId, watcherCount });
