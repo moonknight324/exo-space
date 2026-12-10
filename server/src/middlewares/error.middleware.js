@@ -29,6 +29,10 @@ export function errorHandler(err, _req, res, _next) {
     statusCode = 400;
     code = 'INVALID_ID';
     message = `Invalid ${err.path || 'identifier'}`;
+  } else if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+    statusCode = 400;
+    code = 'INVALID_JSON';
+    message = 'Malformed JSON request body';
   } else if (err?.name === 'JsonWebTokenError' || err?.name === 'TokenExpiredError') {
     statusCode = 401;
     code = 'INVALID_TOKEN';
