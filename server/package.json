@@ -1,0 +1,40 @@
+{
+  "name": "exo-space-server",
+  "version": "1.0.0",
+  "description": "Exo Space backend API server (Express, MongoDB, Upstash Redis, Socket.io)",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "keywords": [
+    "exo-space",
+    "space",
+    "express",
+    "mongodb",
+    "upstash"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "google-auth-library": "^11.4.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.3",
+    "morgan": "^1.12.1",
+    "node-cron": "^4.6.0",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
